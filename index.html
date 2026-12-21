@@ -221,6 +221,35 @@ box-shadow:0 8px 24px rgba(220,38,38,.4);border:1.5px solid rgba(255,255,255,.35
 .cchk label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--bd);border-radius:999px;padding:12px 14px;font-size:15px;color:var(--tx);cursor:pointer;min-height:48px}
 .cchk input{width:22px;height:22px;accent-color:var(--ac)}
 .cchk label:has(input:checked){border-color:var(--ac);background:rgba(124,92,240,.18);font-weight:bold}
+
+/* ===== Compacto telefono (2026-12-20) ===== */
+#grid,#combos{gap:10px;padding:10px 12px 4px;align-items:stretch}
+.c,.combo{height:100%}
+.c{gap:5px;border-radius:18px;padding-bottom:10px}
+.logo{aspect-ratio:16/9;padding:8px;font-size:clamp(17px,4.5vw,22px)}
+.c h3{margin:4px 11px 0;font-size:16px}
+.c .chips,.c .dur,.c .p,.c .sv,.c .s{margin-left:11px;margin-right:11px}
+.chips{gap:5px}.chip{padding:6px 10px;font-size:13px}
+.dur{font-size:12px;padding:4px 10px}
+.p{font-size:24px}.old{font-size:14px}.sv{font-size:13px}.s{font-size:13px}
+.q{margin:2px 11px 0}.q button{width:40px;height:36px;font-size:20px}.q b{font-size:16px}
+.add{margin:auto 11px 0;padding:12px;font-size:15px;border-radius:13px}
+.combo{gap:5px;border-radius:18px;padding:11px 11px 10px}
+.combo .cb-tag{position:static;align-self:flex-start;font-size:11px;padding:4px 9px}
+.combo .cb-logos{min-height:0;padding-right:0;gap:5px}
+.combo .cb-logo{height:32px;min-width:32px;max-width:64px;border-radius:8px;font-size:12px;padding:3px 6px}
+.combo .cb-logo img{width:auto;height:auto;max-width:100%;max-height:100%}
+.combo .cb-plus{font-size:14px}
+.combo .cb-names{font-size:14px;line-height:1.25}
+.combo .cb-dur{font-size:12px}
+.combo .cb-price{font-size:23px}.combo .cb-price .old{font-size:14px}
+.combo .cb-save{font-size:13px}
+.combo .cb-add{margin-top:auto;padding:11px;font-size:14px;border-radius:12px}
+.sec-h{margin:14px 12px 2px;font-size:20px}.sec-sub{margin:2px 12px 0;font-size:13px}
+#q{margin:10px 12px 2px;width:calc(100% - 24px);padding:12px 14px;font-size:15px;border-radius:13px}
+header{padding:22px 14px 2px}header p{font-size:14px;margin-top:6px}
+.steps{margin-top:12px}.steps span{padding:7px 11px;font-size:13px}
+#tabs{padding:12px 12px 2px;gap:8px}.tb{padding:12px 6px;font-size:15px;border-radius:13px}
 </style>
 <meta name="theme-color" content="#6d4ee8">
 <link rel="manifest" href="manifest.webmanifest">
@@ -279,7 +308,7 @@ var D=JSON.parse(document.getElementById("data").textContent),P=D.platforms;
 function isNetflix(p){return /netflix/i.test((p&&p.n)||"")}
 function stockVenta(p){return isNetflix(p)?0:((p&&p.stock)||0)}
 var cart={},qty={};
-function money(x){return "$"+x.toFixed(2)}
+function money(x){x=Math.round(x*100)/100;return "$"+(Number.isInteger(x)?x:x.toFixed(2))}
 function pr(p,m){return m==1?p.price:(p["p"+m]||0)}
 function mlabel(p,m){return m==1?(p.dur||"1 Mes"):m+" meses"}
 function plansOf(p){var a=[1];[2,3,6].forEach(function(m){if(p["p"+m]>0)a.push(m)});return a}
